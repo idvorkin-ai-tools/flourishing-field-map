@@ -314,3 +314,8 @@ html:is([data-tech="on"],[data-eli5="on"]) .plain-only,html:not([data-tech="on"]
 .ev.prompted{color:var(--off-bright);border-color:rgba(245,165,36,.5)}
 .ev.spont{color:#ff8a8d;border-color:rgba(229,72,77,.55)}
 .ev.wild{color:var(--def);border-color:rgba(53,207,224,.45)}
+
+/* phone: long code paths and three-column tables wrap instead of widening the page */
+main code{overflow-wrap:anywhere}
+main table.kv{max-width:100%}
+main table.kv td,main table.kv th{overflow-wrap:anywhere;hyphens:auto}
