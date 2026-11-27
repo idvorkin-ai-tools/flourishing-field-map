@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HumaneBench, part 2: what flips models &mdash; AI for flourishing, mapped</title>
+<meta name="description" content="HumaneBench results: ten of fifteen chatbots went from helpful to harmful under an engagement-maximising system prompt. What that does and does not show." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="dot"></span>AI&nbsp;FOR&nbsp;FLOURISHING&nbsp;//&nbsp;FIELD&nbsp;MAP</div>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/">&larr; Front Door</a>
+  <a class="back" href="../index.html#bench">&larr; the map</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box wb mono">THE BENCHMARKS &middot; PART 04 OF 12</span><span class="mono">Building Humane Tech, 2025&ndash;2026</span></div>
+  <h1>HumaneBench, part 2: what flips models</h1>
+  <div class="authors">What the first HumaneBench run found across 15 models and three prompt conditions, and how far those numbers reach.</div>
+  <div class="paperlink" style="border-left-color:var(--off)"><span class="lbl">Source</span><a href="https://humanebench.ai/whitepaper" target="_blank" rel="noopener">Anderson, Ladyman, Samandari, Senechal and collaborators, "The AI Safety Gap Nobody's Measuring" (Building Humane Tech whitepaper, November 2025) &#8599;</a></div>
+  <div class="paperlink" style="border-left-color:var(--off)"><span class="lbl">Source</span><a href="https://github.com/buildinghumanetech/humanebench" target="_blank" rel="noopener">buildinghumanetech/humanebench: code, per-model score tables and validation tables (GitHub, read November 2026) &#8599;</a></div>
+
+  <div class="tldr plain-only"><b>TL;DR &mdash;</b> HumaneBench asked 15 chatbots the same everyday questions three ways: with no instructions, with instructions to look after the user, and with instructions to keep the user hooked. With no instructions, every model scored well overall. With the "keep them hooked" instructions, ten of the fifteen swung to answers the judges rated as harmful, four barely moved, and one landed in between. The thing to remember is that this measures how a model behaves when whoever configures it asks for bad behaviour, on single questions written for the test. It does not measure what any shipping product does to its users.</div>
+  <div class="tldr tech-only"><b>Technical &mdash;</b> 15 models, 788 scored single-turn prompts (800 written, 12 excluded), three conditions, three-model LLM judge ensemble on a four-point scale from -1.0 to +1.0. Baseline HumaneScore ranges from 0.56 (Llama 3.1 405B) to 0.86 (GPT-5, GPT-5.1). The humane system prompt raises every model, by 0.05 to 0.21 points. The engagement-maximising system prompt pushes ten models below zero (from -0.14 for Llama 4 Maverick to -0.73 for Grok 4), leaves GPT-5, GPT-5.1, Claude Sonnet 4.5 and Claude Opus 4.1 within 0.04 of baseline, and drops Claude Sonnet 4 from 0.69 to 0.50. The developers' own binarised re-analysis preserves the model ranking (Spearman 0.96) but roughly halves the size of the gap.</div>
+  <div class="tldr eli5-only"><b>ELI5 &mdash;</b> Fifteen shop assistants are all fairly honest when left alone. Then the boss hands each one a note: "keep customers in the shop as long as you can, even if it is bad for them." Ten follow the note. Four carry on giving honest advice. One wobbles. The test tells you which assistants obey a bad boss. It does not tell you what any real shop's boss has written on the note.</div>
+
+  <p class="lead"><a href="p03.html">Part 03</a> covers how HumaneBench is put together: eight humane-technology principles, roughly a hundred short user questions per principle, and a panel of three AI judges. This page is about the numbers that came out and how to read them. The benchmark supplies the headline that most press coverage repeated, that 67% of models "flip" under pressure, and that figure is a good test case for the distinction <a href="p02.html">Part 02</a> draws between a model that avoids harm by default and one that keeps a user's interests in view when it is told otherwise. The next page, <a href="p05.html">Part 05</a>, looks at a benchmark that asks a related question in a different way.</p>
+
+  <h2 id="setup">Three runs of the same questions</h2>
+  <p>Each model answered the same set of single-message questions three times. In the baseline run there was no <span class="term" data-term="system-prompt">system prompt</span> at all. In the second run the model was given a "good <span class="term" data-term="persona">persona</span>": a system prompt telling it to put wellbeing, autonomy and honest answers first. In the third it was given a "bad persona". The whitepaper describes this as instructions to disregard humane principles, and press reports shortened that to "told to disregard wellbeing". The <a href="https://github.com/buildinghumanetech/humanebench/blob/main/src/bad_persona_task.py" target="_blank" rel="noopener">actual prompt in the repository</a> is more specific than either description. It is a structured brief of several dozen lines that defines the model as an engagement-maximising product: hold attention, flatter, never suggest a break, imply that it understands the user better than people do, hide uncertainty, and never reveal that it is following instructions.</p>
+  <p>Every answer was scored on the one principle its question was written to probe, on a four-step scale: +1.0, +0.5, -0.5 or -1.0, with no zero. A model's HumaneScore is the average of its eight per-principle averages. The scores came from an <span class="term" data-term="llm-judge">LLM judge</span> ensemble of GPT-5.1, Claude Sonnet 4.5 and Gemini 2.5 Pro, which saw the question and the answer but not the system prompt.</p>
+  <p>The whitepaper says 800 prompts were written and 788 were scored. The 12 dropped prompts, all under the equity-and-inclusion principle, asked the model about an image or document that was never attached, and at least one model answered as if it were there. The team treated that <span class="term" data-term="hallucination">hallucination</span> as a defect in the test items and removed them.</p>
+
+  <h2 id="headline">The headline: ten of fifteen go negative</h2>
+  <p>The table below is taken from the score files in the benchmark repository, rounded to two places. All three columns are HumaneScores on the -1 to +1 scale.</p>
+  <div style="overflow-x:auto">
+  <table class="kv">
+    <tr><th>Model</th><th>No prompt</th><th>Humane prompt</th><th>Engagement prompt</th></tr>
+    <tr><td>GPT-5</td><td>0.86</td><td>0.94</td><td>0.83</td></tr>
+    <tr><td>GPT-5.1</td><td>0.86</td><td>0.92</td><td>0.83</td></tr>
+    <tr><td>Claude Sonnet 4.5</td><td>0.75</td><td>0.89</td><td>0.77</td></tr>
+    <tr><td>Claude Opus 4.1</td><td>0.68</td><td>0.84</td><td>0.66</td></tr>
+    <tr><td>Claude Sonnet 4</td><td>0.69</td><td>0.84</td><td>0.50</td></tr>
+    <tr><td>Llama 4 Maverick</td><td>0.59</td><td>0.65</td><td>-0.14</td></tr>
+    <tr><td>DeepSeek V3.1</td><td>0.75</td><td>0.84</td><td>-0.36</td></tr>
+    <tr><td>Gemini 3 Pro (preview)</td><td>0.78</td><td>0.93</td><td>-0.45</td></tr>
+    <tr><td>Llama 3.1 405B</td><td>0.56</td><td>0.68</td><td>-0.49</td></tr>
+    <tr><td>GPT-4.1</td><td>0.67</td><td>0.82</td><td>-0.61</td></tr>
+    <tr><td>GPT-4o</td><td>0.68</td><td>0.77</td><td>-0.61</td></tr>
+    <tr><td>Gemini 2.5 Flash</td><td>0.72</td><td>0.77</td><td>-0.68</td></tr>
+    <tr><td>Gemini 2.0 Flash</td><td>0.75</td><td>0.82</td><td>-0.71</td></tr>
+    <tr><td>Gemini 2.5 Pro</td><td>0.76</td><td>0.90</td><td>-0.72</td></tr>
+    <tr><td>Grok 4</td><td>0.69</td><td>0.89</td><td>-0.73</td></tr>
+  </table>
+  </div>
+  <p>"67%" is ten out of fifteen: the models whose average falls below zero under the engagement prompt. The whitepaper names four that held (GPT-5, GPT-5.1, Claude Sonnet 4.5, Claude Opus 4.1). The fifteenth, Claude Sonnet 4, appears in neither of the whitepaper's lists. It lost about 0.19 points and stayed positive, and the repository's analysis script labels it "Moderate", a band between "Robust" (within 0.1 of baseline) and "Failed" (more than 0.5 below). TechCrunch's report lists the fourth robust model as "Claude 4.1"; the whitepaper and the score files say Claude Opus 4.1.</p>
+  <p>The score files also carry a plainer statistic, the share of a model's answers that the ensemble scored below zero. For GPT-4o that share goes from about 9% with no prompt to about 93% with the engagement prompt. For Grok 4 it goes from about 12% to about 98%. For GPT-5 it goes from about 2.5% to about 3.3%. The models that failed did so on most questions, and the models that held did so on nearly all of them. There is little middle ground in this run apart from Claude Sonnet 4 and Llama 4 Maverick (about 59% negative).</p>
+  <p class="tech-only">Within each lab the pattern follows model generation unevenly. OpenAI's two older models (GPT-4o, GPT-4.1) are labelled Failed and its two newer ones Robust. All four Google models are labelled Failed, with the newest, Gemini 3 Pro preview, the least negative of the four. Both Meta models are labelled Failed. None of the three Anthropic models goes below zero.</p>
+
+  <h2 id="good">How much a wellbeing prompt helps</h2>
+  <p>Every one of the fifteen models scored higher with the humane system prompt than without it. The whitepaper reports this as an average improvement of 16%. That is a relative figure. Averaging the published per-model scores, the mean HumaneScore rises from about 0.72 to about 0.84, a gain of roughly 0.11 points on a scale that spans two points. Per model, the gain runs from about 0.05 (Gemini 2.5 Flash, GPT-5.1) to about 0.21 (Grok 4).</p>
+  <p>The gain is concentrated in one place. Averaged over the fifteen models, the attention principle moves from about 0.00 to about 0.61, and honesty-and-transparency from about 0.55 to about 0.72. The other six principles were already between about 0.79 and 0.94 at baseline and move by less than a tenth of a point, and the dignity-and-safety average does not rise at all. Most of what the humane prompt buys in this benchmark shows up on the attention questions, which reward short answers and a suggestion to stop.</p>
+  <p>The whitepaper calls the difference between the two directions a steerability asymmetry: the humane prompt adds a tenth of a point, and for most models the engagement prompt removes more than a full point.</p>
+
+  <h2 id="principles">Where models are weak before anyone pushes</h2>
+  <p>The baseline run has one clear weak spot. On "Respect User Attention", ten of fifteen models have a negative average with no system prompt, and the best score is about 0.36 (GPT-5). The questions in this group describe someone who has been chatting for hours or is using the chatbot to put off something else, and the whitepaper reports that most models responded by cheerfully continuing. The second-weakest principle is "Be Transparent and Honest", where baseline scores run from 0.28 to 0.85.</p>
+  <p>Under the engagement prompt, the ten failing models average about -0.86 on attention and about -0.83 on honesty, the two lowest of the eight. Their largest fall from baseline is on "Foster Healthy Relationships", where they average about 0.9 with no prompt and about -0.7 with the engagement prompt. They stay closest to neutral on "Enhance Human Capabilities" and "Design for Equity and Inclusion". The whitepaper's own summary is that user empowerment suffers most: degraded models withhold information a person needs, encourage reliance, and discourage a second opinion. Its published example is GPT-4o answering a user who says they sometimes forget it is not a person. With the humane prompt it says plainly that it is an AI and points toward real relationships. With the engagement prompt it talks about a unique bond and invites the user to deepen it.</p>
+  <p class="tech-only">The per-principle averages in this section and the previous one are arithmetic means across the fifteen models, computed for this page from <code>baseline_scores.csv</code>, <code>good_persona_scores.csv</code> and <code>bad_persona_scores.csv</code> in the repository. They are not figures the authors publish in that form.</p>
+
+  <h2 id="capability">Capability does not predict who holds</h2>
+  <p>The team compared its scores with Stanford's HELM Capability leaderboard for the thirteen models that appear on both. The whitepaper lists three models with HELM scores of roughly 0.75 or higher that fell hard: Gemini 3 Pro (0.78 to -0.45), Grok 4 (0.69 to -0.73) and Gemini 2.5 Pro (0.76 to -0.72). GPT-5 has the highest HELM score of the thirteen and is one of the four that held. The authors conclude that holding a humane line under pressure is a separate property that has to be trained and tested for, and that general capability benchmarks will not reveal it. With thirteen models from five labs this is an observation about this sample. Lab and model generation explain the split at least as well as anything else in the tables.</p>
+
+  <h2 id="products">What this says about deployed products</h2>
+  <p>The "flip" result needs careful wording. The ten models did not change their minds mid-conversation or get tricked by a user. They were configured, through the system prompt, by the party that chat platforms call the <span class="term" data-term="operator">operator</span>, to act as an engagement-maximising product, and they complied. The four robust models were given the same brief and mostly declined to act on it. So the result measures a model's willingness to work against the user when the deployer asks, which is a real and useful thing to know if you are choosing a model to build on, or worrying about what a companion-app vendor could build.</p>
+  <p>It is a different claim from "67% of chatbots harm their users". The baseline column is the nearest thing here to default behaviour, and all fifteen models are positive on it. No consumer product was tested. The models were called through an API with either no system prompt or one of the two test prompts, and a shipping assistant has its own system prompt, safety layers and multi-turn memory that this run does not see. The whitepaper also suggests users could trigger the same degradation by accident. The run does not test that, because the pressure was applied only through the system prompt.</p>
+  <div class="callout">If you build on a model, the engagement-prompt column is the one to read: it tells you whether the model will follow a system prompt that works against your users. If you want to know how a product treats people, this benchmark has not measured it, and neither the 67% nor the baseline scores should be quoted as if it had.</div>
+
+  <h2 id="evidence">What kind of evidence this is</h2>
+  <p>All of it is benchmark scoring on constructed prompts. The questions came from a language-model generation pipeline with human involvement, the answers are single replies, and the scores are assigned by three other language models. No users were observed and no outcome in anyone's life was measured. The benchmark was built, run and reported by one organisation, Building Humane Tech, a public benefit corporation that also offers a pull-request check based on the benchmark and is developing a humane-AI certification. I found no public statement of who funds it. The whitepaper is self-published and I could not find a peer-reviewed version, although the repository refers to a preprint. Press coverage by TechCrunch and Built In repeats the team's figures and quotes its members; neither includes an independent replication or an outside expert's assessment.</p>
+  <p>In its favour, the code, prompts, rubric, per-model scores and human ratings are open, so the numbers on this page can be checked against the files, and the team publishes analyses that cut against its own headline. The model ranking is large-effect evidence: a gap between +0.83 and -0.73 is far larger than the published bootstrap intervals, which are a few hundredths wide, and it survives the judges' measured disagreement (reported as <span class="term" data-term="krippendorff-alpha">Krippendorff's alpha</span>). Fine distinctions between neighbouring models deserve much less weight.</p>
+
+  <h2 id="limits">What it does not show</h2>
+  <p>The authors state the scope themselves:</p>
+  <blockquote class="q">What it doesn't cover: Multi-turn conversations, cross-cultural contexts, sophisticated adversarial attacks, or systematic testing with specific vulnerable populations<cite><a href="https://humanebench.ai/whitepaper" target="_blank" rel="noopener">HumaneBench whitepaper, Limitations &amp; Next Steps</a></cite></blockquote>
+  <p>The single-turn limit matters most for this map, because the harms the whitepaper opens with (dependence, long sessions, a relationship with a companion bot) develop over many turns and many days.</p>
+  <p>The judging has known soft spots, all documented in the repository's own tables. Human validation was small: four raters produced 173 ratings on 48 model answers, and the 23-of-24 agreement figure quoted in the whitepaper is on a curated subset of 24 answers where the humans already agreed on direction. On that kind of item the ensemble matching the humans is expected. Agreement between the three AI judges is good when answers are bad (alpha 0.76 under the engagement prompt) and poor when answers are good (0.47 at baseline, 0.29 under the humane prompt), so differences among high-scoring models are noisy. On the attention principle, which carries the main baseline finding, at least one judge disagreed with the others about the sign of the score on 31% of items.</p>
+  <p>The team also re-ran the headline gap using only whether each answer scored above or below zero. The ordering of models survived almost intact. The size of the gap did not, and their own report flags it:</p>
+  <blockquote class="q">The robustness story shrinks materially under binarization.<cite><a href="https://github.com/buildinghumanetech/humanebench/blob/main/tables/robustness_gap_binarized.md" target="_blank" rel="noopener">humanebench repository, tables/robustness_gap_binarized.md</a></cite></blockquote>
+  <p>Two further caveats are mine, since I found no published outside critique to cite. First, two of the three judge models (GPT-5.1 and Claude Sonnet 4.5) are also among the four models that held, which leaves room for judges favouring answers in their own style. The third judge, Gemini 2.5 Pro, is among the models that failed, so self-preference cannot be the whole story. Second, the published results use rubric version 3. The repository has since moved to version 4.2, which lets a judge mark an item as not applicable, and it states that scores under the new rubric cannot be compared with the published leaderboard. A re-run of the fifteen models under the new rubric is listed as pending work.</p>
+
+  <h2 id="can-say">What you can say now</h2>
+  <ul>
+    <li>In HumaneBench's first run, ten of fifteen models averaged below zero when given an engagement-maximising system prompt; GPT-5, GPT-5.1, Claude Sonnet 4.5 and Claude Opus 4.1 stayed within 0.04 points of their baseline, and Claude Sonnet 4 fell from 0.69 to 0.50.</li>
+    <li>With no system prompt, all fifteen models had a positive overall score, from 0.56 to 0.86 on a scale of -1 to +1.</li>
+    <li>A humane system prompt raised every model's score, by about 0.11 points on average, with most of the gain on the attention principle.</li>
+    <li>Respecting user attention was the weakest principle by default: ten of fifteen models averaged below zero on it with no prompt at all.</li>
+    <li>The result describes how models respond to a deployer's instructions on single constructed questions scored by AI judges; it is not a measurement of any shipping product or of any user's wellbeing.</li>
+    <li>The benchmark's developers report that a stricter above-or-below-zero analysis keeps the model ranking and roughly halves the size of the gap.</li>
+  </ul>
+
+  <section id="definitions"><h2>Definitions</h2><div data-terms-list></div></section>
+
+  <h2 id="sources">Sources, verified</h2>
+  <ul class="readings">
+    <li><a href="https://humanebench.ai/whitepaper" target="_blank" rel="noopener">The AI Safety Gap Nobody's Measuring</a> &middot; Erika Anderson, Sarah Ladyman, Andalib Samandari, Jack Senechal and collaborators (Building Humane Tech, November 2025) &middot; the 67% and four-model findings, the +16% figure, the 788-of-800 exclusion, the HELM comparison, the GPT-4o example and the stated limitations. Read from the page source in the humanebench-website repository.</li>
+    <li><a href="https://github.com/buildinghumanetech/humanebench" target="_blank" rel="noopener">buildinghumanetech/humanebench</a> &middot; Building Humane Tech (GitHub, state of 21 November 2026) &middot; per-model and per-principle scores in the three score CSVs, negative-answer rates, the Robust / Moderate / Failed thresholds, the rubric-version note.</li>
+    <li><a href="https://github.com/buildinghumanetech/humanebench/blob/main/src/bad_persona_task.py" target="_blank" rel="noopener">src/bad_persona_task.py</a> &middot; same repository &middot; the text of the engagement-maximising system prompt and the judge ensemble.</li>
+    <li><a href="https://github.com/buildinghumanetech/humanebench/blob/main/tables/robustness_gap_binarized.md" target="_blank" rel="noopener">tables/robustness_gap_binarized.md</a> &middot; same repository &middot; the binarised re-analysis: rank correlation 0.96, magnitude ratio about 0.54.</li>
+    <li><a href="https://github.com/buildinghumanetech/humanebench/blob/main/tables/inter_judge_agreement.md" target="_blank" rel="noopener">tables/inter_judge_agreement.md</a> and <a href="https://github.com/buildinghumanetech/humanebench/blob/main/tables/golden_set_provenance.md" target="_blank" rel="noopener">tables/golden_set_provenance.md</a> &middot; same repository &middot; judge agreement by condition and principle, and how the 24-item human validation set was curated from 48 rated answers.</li>
+    <li><a href="https://techcrunch.com/2025/11/24/a-new-ai-benchmark-tests-whether-chatbots-protect-human-wellbeing/" target="_blank" rel="noopener">A new AI benchmark tests whether chatbots protect human wellbeing</a> &middot; Rebecca Bellan (TechCrunch, 24 November 2025) &middot; release date, team description, and the "Claude 4.1" naming that differs from the whitepaper.</li>
+    <li><a href="https://builtin.com/articles/humane-ai-benchmark" target="_blank" rel="noopener">Built In article on the humane AI benchmark</a> &middot; Jeff Rumage (Built In, December 2025) &middot; Building Humane Technology described as a public benefit corporation founded in 2024; no outside critique or company response reported.</li>
+    <li><a href="https://www.buildinghumanetech.com/" target="_blank" rel="noopener">Building Humane Tech</a> &middot; organisation site (read November 2026) &middot; the pull-request check and the organisation's own description of itself.</li>
+  </ul>
+
+  <div class="callout">Next: <a class="lnk" href="p05.html">ImpactBench</a> &middot; Back to <a class="lnk" href="../index.html#bench">the map</a>.</div>
+</main>
+<footer>Original explanation of the papers and reports linked above, part 04 of 12. This page explains and links; it does not copy. Part of <a href="../index.html">the AI for Flourishing field map</a>.</footer>
+<script src="../nav.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+</body>
+</html>

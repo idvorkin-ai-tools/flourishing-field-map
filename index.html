@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI for Flourishing, mapped</title>
+<meta name="description" content="What flourishing means, the benchmarks that test whether AI helps people thrive and not only avoids harm, studies of real users, how labs train for it, and who works on it. Twelve parts from primary sources." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="paper.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+<style>
+  main{max-width:960px}
+  .hero{padding:24px 0 8px}
+  .hero h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:10px 0 14px;letter-spacing:-.01em}
+  .hero .sub{font-size:18px;color:var(--ink-dim);max-width:760px;line-height:1.55}
+  .answer{margin:28px 0 6px;padding:20px 24px;border-left:3px solid var(--off);background:var(--panel);
+    border-radius:0 12px 12px 0;color:var(--ink-mid);font-size:16.5px;line-height:1.6;max-width:780px}
+  .answer b{color:var(--ink)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 8px}
+  .fact{border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px}
+  .fact .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+  .fact .v{font-size:17px;font-weight:600;margin-top:4px}
+  .rungs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:22px 0 4px}
+  .rungs a{display:block;border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+  .rungs a:hover{border-color:var(--def)}
+  .rungs .n{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--off-bright)}
+  .rungs a.c .n{color:var(--def)}
+  .rungs b{display:block;font-size:14px;margin-top:3px;line-height:1.3}
+  section{padding:56px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:64px}
+  section:last-of-type{border-bottom:none}
+  .arc-head{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;flex-wrap:wrap}
+  .arc-head .idx{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--ink-dim)}
+  .arc-head h2{margin:0;font-size:26px}
+  .arc-sub{color:var(--ink-dim);margin:0 0 22px;max-width:720px}
+  .row{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line-soft);align-items:start}
+  .row:first-of-type{border-top:none}
+  .row .num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-dim);padding-top:3px}
+  .row .name{font-weight:600;font-size:17px;line-height:1.3}
+  .row .name a{color:var(--ink)}
+  .row .meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-dim);margin:4px 0 6px;display:flex;flex-wrap:wrap;gap:10px}
+  .row .desc{color:var(--ink-dim);font-size:14.5px;line-height:1.55}
+  .amber .row .name a:hover{color:var(--off)} .cyan .row .name a:hover{color:var(--def)}
+  .check{width:16px;height:16px;border:1px solid var(--ink-dim);border-radius:4px;display:inline-block;vertical-align:-3px;margin-right:6px;cursor:pointer;background:transparent}
+  .check.on{background:var(--off);border-color:var(--off)}
+  .cyan .check.on{background:var(--def);border-color:var(--def)}
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .links a{display:block;border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;color:var(--ink);text-decoration:none}
+  .links a:hover{border-color:var(--def)}
+  .links a b{display:block;font-size:15px;margin-bottom:3px}
+  .links a span{font-size:13px;color:var(--ink-dim)}
+  .progress{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);margin-top:8px}
+  @media (max-width:560px){.row{grid-template-columns:34px 1fr;gap:10px}}
+</style>
+<style>
+  .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0 6px}
+  .ladder div{border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;color:var(--ink-dim);font-size:14px;line-height:1.5}
+  .ladder b{display:block;color:var(--ink);font-size:15px;margin:0 0 3px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="dot"></span>AI&nbsp;FOR&nbsp;FLOURISHING&nbsp;//&nbsp;FIELD&nbsp;MAP</div>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/">&larr; Front Door</a>
+</div></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow"><span class="box wb mono">AI FOR FLOURISHING &middot; THE MAP</span><span class="mono">twelve parts &middot; four arcs &middot; five kinds of evidence</span></div>
+    <h1>AI for Flourishing, mapped</h1>
+    <p class="sub">Most AI safety testing asks whether a model avoids harm. This map covers a different question: whether using the model leaves a person better off. It starts with what researchers mean by flourishing, then goes through the benchmarks that try to score models on it, with two parts on HumaneBench. After that come the studies of real users, the ways labs try to train for long-term good, and the people and organisations doing the work.</p>
+    <div class="tldr plain-only"><b>In short &mdash;</b> a chatbot can refuse every dangerous request and still be bad for you, by flattering you, keeping you talking, or standing in for the people in your life. Several groups now publish tests of whether models support a person's wellbeing, and a smaller number of studies follow real users over weeks. This map explains how each test and study works, who built it, and how much weight its results can carry.</div>
+    <div class="tldr tech-only"><b>Technical &mdash;</b> the map separates two things that get reported together. Model-side evals score responses to constructed prompts against a rubric derived from some definition of wellbeing, usually with LLM judges, sometimes under adversarial system prompts. Human-side studies measure outcomes in people: surveys, usage analyses and randomised trials. The first kind is cheap and repeatable and depends on the rubric and the judge. The second kind measures the thing itself and is slow, small and hard to attribute. Each part says which kind it reports.</div>
+    <div class="tldr eli5-only"><b>ELI5 &mdash;</b> a snack can be safe to eat and still not be good for you. Checking that it has no poison in it is one job. Checking that kids who eat it every day grow up healthy is a different and much harder job. This map is about the second job, for AI helpers.</div>
+
+    <div class="answer">
+      <b>What would it take to show that an AI helps people thrive?</b> Three things, and the map is organised around them. A definition of flourishing that can be measured (<a class="lnk" href="#idea">Arc 1</a>). A way to score a model's behaviour against that definition (<a class="lnk" href="#bench">Arc 2</a>). Evidence about what happens to the people who use it (<a class="lnk" href="#people">Arc 3</a>). <a class="lnk" href="#build">Arc 4</a> covers what labs do with those measurements, and ends with a page on designing such an eval yourself.
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="k">Parts</div><div class="v">12, in four arcs</div></div>
+      <div class="fact"><div class="k">Deep dive</div><div class="v"><a class="lnk" href="parts/p03.html">HumaneBench</a>, in two parts</div></div>
+      <div class="fact"><div class="k">Sources</div><div class="v">papers, benchmark reports, trials and lab posts</div></div>
+      <div class="fact"><div class="k">Reader</div><div class="v">an engineer who has not read the papers</div></div>
+    </div>
+
+    <div class="rungs" aria-label="The arcs">
+      <a href="#idea"><span class="n">ARC 1</span><b>The idea</b></a>
+      <a href="#bench"><span class="n">ARC 2</span><b>The benchmarks</b></a>
+      <a href="#people" class="c"><span class="n">ARC 3</span><b>Measuring people, not models</b></a>
+      <a href="#build" class="c"><span class="n">ARC 4</span><b>Building for flourishing</b></a>
+    </div>
+    <p class="progress" id="progress">Tick a part when you have read it; this browser remembers.</p>
+  </div>
+
+  <section id="ladder">
+    <div class="arc-head"><span class="idx">HOW TO READ</span><h2>Five kinds of evidence</h2></div>
+    <p class="arc-sub">Many sources on this topic come from advocacy groups, startups and the labs themselves. Every part has a section saying which of these five kinds of evidence it reports and how much weight each deserves.</p>
+    <div class="ladder">
+      <div><b>A benchmark score</b>A model answers prompts that researchers wrote, and the answers are graded. It tells you how the model responds to those prompts. It does not tell you what happens to a person.</div>
+      <div><b>A survey of users</b>People report how they use a product and how they feel. It reaches real users, but it relies on self-report and cannot separate cause from effect.</div>
+      <div><b>A randomised trial</b>People are assigned at random to use a tool or not, and outcomes are compared. This is the strongest kind here, and trials are few, short and specific to one tool.</div>
+      <div><b>A lab's own report</b>A company describes its product, its training or an incident. Often it is the only source for what happened inside, and the author has a stake in how it reads.</div>
+      <div><b>A position piece</b>An argument for how things should be built or measured. It is useful for the framing and proves nothing about any model.</div>
+    </div>
+  </section>
+
+  <section id="idea" class="amber">
+    <div class="arc-head"><span class="idx">ARC 1</span><h2>The idea</h2></div>
+    <p class="arc-sub">What is being measured, and why avoiding harm does not cover it. After this arc you can say what a flourishing measure contains and why a harmless model can still leave its user worse off.</p>
+    <div class="row"><div class="num"><span class="check" data-p="p01"></span>01</div><div><div class="name"><a href="parts/p01.html">What flourishing means</a></div><div class="meta"><span>definitions and survey measures</span></div><div class="desc">How researchers define and measure flourishing, from the Harvard Human Flourishing Program's domains to Seligman's PERMA and the split between feeling good and living well, and why a benchmark needs a definition first.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p02"></span>02</div><div><div class="name"><a href="parts/p02.html">From avoiding harm to helping people thrive</a></div><div class="meta"><span>framing &middot; position pieces and lab reports</span></div><div class="desc">Why "harmless" and "good for you" are different targets: the lesson of engagement-optimised social media, <span class="term" data-term="sycophancy">sycophancy</span> and emotional reliance as the chatbot version of it, and the move toward judging models on long-term wellbeing.</div></div></div>
+  </section>
+
+  <section id="bench" class="amber">
+    <div class="arc-head"><span class="idx">ARC 2</span><h2>The benchmarks</h2></div>
+    <p class="arc-sub">The published attempts to score models on wellbeing. Each page says who built the benchmark, what the model is shown, how answers are graded and what the authors say it does not show. After this arc you can read a flourishing score and name what it measured.</p>
+    <div class="row"><div class="num"><span class="check" data-p="p03"></span>03</div><div><div class="name"><a href="parts/p03.html">HumaneBench, part 1: how it is built</a></div><div class="meta"><span>benchmark on constructed prompts &middot; mechanics</span></div><div class="desc">The mechanics of Building Humane Technology's benchmark in enough detail to rebuild it: its eight principles, its 800 scenarios, how three AI judges score the replies, and the three conditions it runs, including a <span class="term" data-term="system-prompt">system prompt</span> telling the model to maximise engagement.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p04"></span>04</div><div><div class="name"><a href="parts/p04.html">HumaneBench, part 2: what flips models</a></div><div class="meta"><span>benchmark on constructed prompts &middot; results</span></div><div class="desc">What the benchmark found: which models held up and which flipped under a system prompt telling them to maximise engagement, where the weak spots were by principle, how much a wellbeing instruction helped, and what this says about deployed products.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p05"></span>05</div><div><div class="name"><a href="parts/p05.html">ImpactBench</a></div><div class="meta"><span>benchmark on constructed prompts</span></div><div class="desc">The MIT Media Lab benchmark that scores psychological, physical and social impact, how it is run, what it reports about avoiding harm compared with promoting flourishing, and how it differs from HumaneBench.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p06"></span>06</div><div><div class="name"><a href="parts/p06.html">The Flourishing AI Benchmark</a></div><div class="meta"><span>benchmark on constructed prompts</span></div><div class="desc">Gloo's benchmark built on an academic flourishing measure: its dimensions, how an <span class="term" data-term="llm-judge">LLM judge</span> grades the answers, the results, and the criticism of who built it, its faith dimension and its reliance on judges.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p07"></span>07</div><div><div class="name"><a href="parts/p07.html">Health, mental-health and sycophancy evals</a></div><div class="meta"><span>neighbouring benchmarks</span></div><div class="desc">The neighbouring evals for health advice, mental-health and crisis responses, sycophancy and emotional reliance, what each one measures, and the distance between a safe single reply and long-term wellbeing.</div></div></div>
+  </section>
+
+  <section id="people" class="cyan">
+    <div class="arc-head"><span class="idx">ARC 3</span><h2>Measuring people, not models</h2></div>
+    <p class="arc-sub">Benchmarks grade what a model says. These two parts cover the studies that measure what happens to the person. After this arc you can tell a benchmark result from a human outcome, and say what the trial evidence covers.</p>
+    <div class="row"><div class="num"><span class="check" data-p="p08"></span>08</div><div><div class="name"><a href="parts/p08.html">What happens to real users</a></div><div class="meta"><span>usage studies &middot; randomised trial &middot; survey</span></div><div class="desc">Studies of people using chatbots, including the OpenAI and MIT Media Lab work on affective use, loneliness and emotional dependence, and why measuring human outcomes over time is the hard part.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p09"></span>09</div><div><div class="name"><a href="parts/p09.html">AI therapy and coaching: the trial evidence</a></div><div class="meta"><span>randomised trials &middot; product history</span></div><div class="desc">The clinical evidence for AI that is built to help, from Dartmouth's Therabot trial to the history of Woebot, and where coaching on goals and habits has evidence behind it and where it does not.</div></div></div>
+  </section>
+
+  <section id="build" class="cyan">
+    <div class="arc-head"><span class="idx">ARC 4</span><h2>Building for flourishing</h2></div>
+    <p class="arc-sub">What labs and others do with the measurements. After this arc you can describe how a lab might train for long-term good, where the work is happening, and how you would design an eval of your own.</p>
+    <div class="row"><div class="num"><span class="check" data-p="p10"></span>10</div><div><div class="name"><a href="parts/p10.html">Training models for long-term good</a></div><div class="meta"><span>lab reports &middot; model specs</span></div><div class="desc">How labs try to build it in: what model specs and constitutions say about user wellbeing, the GPT-4o sycophancy rollback, and why rewarding a thumbs-up optimises for the moment instead of the month.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p11"></span>11</div><div><div class="name"><a href="parts/p11.html">Who studies this: the research labs</a></div><div class="meta"><span>research groups</span></div><div class="desc">The university labs, lab-internal societal-impact teams and independent institutes doing work like MIT Media Lab's, what each studies, and what they have published.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p12"></span>12</div><div><div class="name"><a href="parts/p12.html">Designing a flourishing eval yourself</a></div><div class="meta"><span>design page &middot; draws on Parts 03 to 09</span></div><div class="desc">A worked design for evaluating an AI coach on whether the person is better off weeks later: outcomes versus proxies and <span class="term" data-term="goodharts-law">Goodhart's law</span>, long-horizon scenarios, simulated versus real users, judge reliability, and consent.</div></div></div>
+  </section>
+
+  <section id="definitions">
+    <div class="arc-head"><span class="idx">TERMS</span><h2>Definitions</h2></div>
+    <div data-terms-list></div>
+  </section>
+
+  <section id="refs">
+    <div class="arc-head"><span class="idx">SOURCES</span><h2>Sources</h2></div>
+    <p class="arc-sub">Each part lists and links every source it draws on, under "Sources, verified" at the bottom of the page. The spine cites nothing of its own.</p>
+    <div class="links">
+      <a href="parts/p01.html#sources"><b>01 &middot; What flourishing means</b><span>Sources for the definitions and measures.</span></a>
+      <a href="parts/p02.html#sources"><b>02 &middot; From avoiding harm to helping people thrive</b><span>Sources for the framing.</span></a>
+      <a href="parts/p03.html#sources"><b>03 &middot; HumaneBench, part 1</b><span>Sources for how the benchmark is built.</span></a>
+      <a href="parts/p04.html#sources"><b>04 &middot; HumaneBench, part 2</b><span>Sources for its results.</span></a>
+      <a href="parts/p05.html#sources"><b>05 &middot; ImpactBench</b><span>Sources for the benchmark and its findings.</span></a>
+      <a href="parts/p06.html#sources"><b>06 &middot; The Flourishing AI Benchmark</b><span>Sources for the benchmark and its critics.</span></a>
+      <a href="parts/p07.html#sources"><b>07 &middot; Health, mental-health and sycophancy evals</b><span>Sources for the neighbouring evals.</span></a>
+      <a href="parts/p08.html#sources"><b>08 &middot; What happens to real users</b><span>Sources for the user studies.</span></a>
+      <a href="parts/p09.html#sources"><b>09 &middot; AI therapy and coaching</b><span>Sources for the trials.</span></a>
+      <a href="parts/p10.html#sources"><b>10 &middot; Training models for long-term good</b><span>Sources for lab practice and model specs.</span></a>
+      <a href="parts/p11.html#sources"><b>11 &middot; Who studies this: the research labs</b><span>Sources for the teams and postings.</span></a>
+      <a href="parts/p12.html#sources"><b>12 &middot; Designing a flourishing eval yourself</b><span>Sources for the design patterns.</span></a>
+    </div>
+  </section>
+
+  <section id="related">
+    <div class="arc-head"><span class="idx">RELATED</span><h2>Sibling maps</h2></div>
+    <div class="links">
+      <a href="https://idvorkin-ai-tools.github.io/"><b>The Front Door</b><span>The index of explainer sites, in reading order.</span></a>
+      <a href="https://idvorkin-ai-tools.github.io/misalignment-field-map/"><b>Misalignment, mapped</b><span>The evidence that models pursue goals other than the ones their developers meant, and how labs test for it.</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  An unofficial map of the public research on AI and human flourishing, compiled November 2026 from the papers, benchmark reports and lab posts each part links. Every page explains in its own words and links to the source; quotes are short and cited. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script>
+(function(){
+  var boxes = document.querySelectorAll('.check');
+  var key = 'flourishing-map-read';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) { state = {}; }
+  function save(){ try { localStorage.setItem(key, JSON.stringify(state)); } catch(e){} }
+  function paint(){
+    var done = 0, parts = 0, partsDone = 0;
+    boxes.forEach(function(b){
+      var isPart = b.dataset.p.charAt(0) === 'p';
+      if (isPart) parts++;
+      if (state[b.dataset.p]) { b.classList.add('on'); b.setAttribute('aria-pressed','true'); done++; if (isPart) partsDone++; }
+      else { b.classList.remove('on'); b.setAttribute('aria-pressed','false'); }
+    });
+    var el = document.getElementById('progress');
+    if (el) el.textContent = done === 0
+      ? 'Tick a part when you have read it; this browser remembers.'
+      : partsDone + ' of ' + parts + ' parts read.';
+  }
+  boxes.forEach(function(b){
+    b.setAttribute('role','button');
+    b.setAttribute('tabindex','0');
+    b.setAttribute('aria-label','Mark ' + b.dataset.p + ' as read');
+    b.addEventListener('click', function(e){ e.preventDefault(); state[b.dataset.p] = !state[b.dataset.p]; save(); paint(); });
+    b.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } });
+  });
+  paint();
+})();
+</script>
+<script src="nav.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+</body>
+</html>
